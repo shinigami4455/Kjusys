@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grades</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #ffffff;
+      color: #2c2f36;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      padding: 0 36px;
+      border-bottom: 1px solid #f0f1f3;
+      background-color: #ffffff;
+    }
+
+    .hamburger-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 20px;
+      height: 14px;
+      padding: 0;
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 100%;
+      height: 1.8px;
+      background-color: #374151;
+      border-radius: 2px;
+    }
+
+    .profile-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background-color: #e0e0e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: #6b7280;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+    }
+
+    /* Filter Tabs */
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 24px;
+      padding-left: 36px;
+    }
+
+    .tab {
+      font-size: 15px;
+      font-weight: 500;
+      color: #9ca3af;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .tab.active {
+      background-color: #eff6ff;
+      color: #2563eb;
+      font-weight: 500;
+    }
+
+    .tab-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #22c55e;
+      display: inline-block;
+    }
+
+    /* Outer Card Wrapper */
+    .cards-wrapper {
+      border: 1px solid #f1f2f4;
+      border-radius: 16px;
+      padding: 16px;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Individual Subject Card */
+    .course-card {
+      border: 1px solid #eef0f3;
+      border-radius: 12px;
+      padding: 20px 22px 16px;
+      background-color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .course-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 2px;
+    }
+
+    .course-title {
+      font-size: 16.5px;
+      font-weight: 400;
+      color: #272a30;
+      letter-spacing: -0.01em;
+    }
+
+    .course-meta {
+      font-size: 12.5px;
+      color: #9ca3af;
+      font-weight: 400;
+    }
+
+    .course-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .score {
+      font-size: 17px;
+      font-weight: 500;
+      color: #272a30;
+      line-height: 1.25;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: #6b7280;
+      margin-top: 3px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #22c55e;
+      display: inline-block;
+    }
+
+    .breakdown-btn {
+      margin-top: 14px;
+      background: none;
+      border: none;
+      color: #9ca3af;
+      font-size: 12.5px;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0;
+    }
+
+    .breakdown-btn:hover {
+      color: #6b7280;
+    }
+
+    .chevron {
+      width: 10px;
+      height: 10px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      margin-top: 1px;
+    }
+
+    /* Total Row Card */
+    .total-card {
+      border: 1px solid #eef0f3;
+      border-radius: 12px;
+      padding: 16px 22px;
+      background-color: #fafafa;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .total-label {
+      font-size: 15px;
+      font-weight: 400;
+      color: #6b7280;
+    }
+
+    .total-score {
+      font-size: 15.5px;
+      font-weight: 400;
+      color: #6b7280;
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        padding: 0 20px;
+      }
+      .tabs {
+        padding-left: 8px;
+        gap: 16px;
+      }
+      .container {
+        padding: 20px 12px 36px;
+      }
+      .cards-wrapper {
+        padding: 10px;
+      }
+      .course-card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <button class="hamburger-btn" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <div class="profile-circle">Profile</div>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button class="tab">Aggregate</button>
+      <button class="tab active"><span class="tab-dot"></span>FA</button>
+      <button class="tab">SA</button>
+    </div>
+
+    <div class="cards-wrapper">
+      <!-- Card 1 -->
+      <div class="course-card">
+        <div class="course-left">
+          <div class="course-title">Programming In Java</div>
+          <div class="course-meta">25BCS1T331 &middot; 3 credits</div>
+        </div>
+        <div class="course-right">
+          <div class="score">26/30</div>
+          <div class="status"><span class="status-dot"></span>Published</div>
+          <button class="breakdown-btn">
+            View breakdown
+            <svg class="chevron" viewBox="0 0 12 12"><polyline points="2.5 4.5 6 8 9.5 4.5"></polyline></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="course-card">
+        <div class="course-left">
+          <div class="course-title">Programming In Java Practical</div>
+          <div class="course-meta">25BCS1L131 &middot; 1 credit</div>
+        </div>
+        <div class="course-right">
+          <div class="score">10/10</div>
+          <div class="status"><span class="status-dot"></span>Published</div>
+          <button class="breakdown-btn">
+            View breakdown
+            <svg class="chevron" viewBox="0 0 12 12"><polyline points="2.5 4.5 6 8 9.5 4.5"></polyline></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="course-card">
+        <div class="course-left">
+          <div class="course-title">Distribution Theory And Time Series</div>
+          <div class="course-meta">25BST1T331 &middot; 3 credits</div>
+        </div>
+        <div class="course-right">
+          <div class="score">23/30</div>
+          <div class="status"><span class="status-dot"></span>Published</div>
+          <button class="breakdown-btn">
+            View breakdown
+            <svg class="chevron" viewBox="0 0 12 12"><polyline points="2.5 4.5 6 8 9.5 4.5"></polyline></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="course-card">
+        <div class="course-left">
+          <div class="course-title">Distribution Theory And Time Series Practical</div>
+          <div class="course-meta">25BST1L131 &middot; 1 credit</div>
+        </div>
+        <div class="course-right">
+          <div class="score">7/10</div>
+          <div class="status"><span class="status-dot"></span>Published</div>
+          <button class="breakdown-btn">
+            View breakdown
+            <svg class="chevron" viewBox="0 0 12 12"><polyline points="2.5 4.5 6 8 9.5 4.5"></polyline></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="course-card">
+        <div class="course-left">
+          <div class="course-title">Economics Of International Trade</div>
+          <div class="course-meta">25BECT1431 &middot; 4 credits</div>
+        </div>
+        <div class="course-right">
+          <div class="score">30/40</div>
+          <div class="status"><span class="status-dot"></span>Published</div>
+          <button class="breakdown-btn">
+            View breakdown
+            <svg class="chevron" viewBox="0 0 12 12"><polyline points="2.5 4.5 6 8 9.5 4.5"></polyline></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="course-card">
+        <div class="course-left">
+          <div class="course-title">Data Visualization Using R Studio</div>
+          <div class="course-meta">25SCH4L333 &middot; 3 credits</div>
+        </div>
+        <div class="course-right">
+          <div class="score">22/40</div>
+          <div class="status"><span class="status-dot"></span>Published</div>
+          <button class="breakdown-btn">
+            View breakdown
+            <svg class="chevron" viewBox="0 0 12 12"><polyline points="2.5 4.5 6 8 9.5 4.5"></polyline></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="course-card">
+        <div class="course-left">
+          <div class="course-title">Entrepreneurial Skills</div>
+          <div class="course-meta">25MAC2T332 &middot; 3 credits</div>
+        </div>
+        <div class="course-right">
+          <div class="score">36/40</div>
+          <div class="status"><span class="status-dot"></span>Published</div>
+          <button class="breakdown-btn">
+            View breakdown
+            <svg class="chevron" viewBox="0 0 12 12"><polyline points="2.5 4.5 6 8 9.5 4.5"></polyline></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 8 -->
+      <div class="course-card">
+        <div class="course-left">
+          <div class="course-title">Indian Knowledge System</div>
+          <div class="course-meta">25VAC5T231 &middot; 2 credits</div>
+        </div>
+        <div class="course-right">
+          <div class="score">20/20</div>
+          <div class="status"><span class="status-dot"></span>Published</div>
+          <button class="breakdown-btn">
+            View breakdown
+            <svg class="chevron" viewBox="0 0 12 12"><polyline points="2.5 4.5 6 8 9.5 4.5"></polyline></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Total Card -->
+      <div class="total-card">
+        <div class="total-label">Total</div>
+        <div class="total-score">174/220</div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
